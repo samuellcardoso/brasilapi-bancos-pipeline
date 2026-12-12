@@ -21,6 +21,10 @@ def validate(df: pd.DataFrame) -> bool:
     if df['ispb'].duplicated().any():
         logger.error('A coluna "ispb" contem valores duplicados')
         return False
+    
+    if not df['ispb'].str.fullmatch(r'\d{8}').all():
+            logger.error('A coluna "ispb" deve ter exatamente 8 digitos')
+            return False
 
     if (df['name'].str.strip() == '').any():
         logger.error('A coluna "name" contem valores vazios')

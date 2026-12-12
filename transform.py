@@ -6,7 +6,7 @@ def transform(json_path) -> pd.DataFrame:
     logger.info('Iniciando Transformacao dos dados')
     
     try:
-        df = pd.read_json(json_path)
+        df = pd.read_json(json_path, dtype={'ispb': str})
     except Exception as e:
         logger.error(f'Erro ao ler arquivo JSON: {e}')
         return None
